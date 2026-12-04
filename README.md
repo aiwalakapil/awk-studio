@@ -43,13 +43,22 @@ Free skill pack from the **AI Creator Masterclass** by AI Wala Kapil ([Instagram
 | `awk-documentary` | Narrated documentary kit: fact-check log, script, shot list, licences, publishing, shorts plan |
 
 A typical reel: `auto-cut → auto-zoom → effects → captions → sfx → audio-master → multi-export`.
-Face tracking and the person matte use Apple Vision on your Mac (no upload, no API key).
+Face tracking and the person cut-out run on your own computer (Apple Vision on Mac, MediaPipe on Windows): no upload, no API key.
 
 ## Example
 Tell Claude Code:
 > Clean up raw.mov, add Hindi captions and sound effects, put bed.mp3 under it and make it ready for Instagram.
 
 Claude runs the skills in order and shows you what it removed before rendering.
+
+## Install (Windows)
+1. Click **[Download ZIP](https://github.com/aiwalakapil/awk-studio/releases/latest/download/awk-studio.zip)**, right-click the file → **Extract All**, and move the `awk-studio` folder to your user folder (e.g. `C:\Users\You\awk-studio`). Don't delete it later.
+2. Open **PowerShell** in that folder (Shift + right-click inside the folder → *Open PowerShell window here*) and run:
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+It installs Git, ffmpeg, Node, Python 3.12, whisper.cpp and the whisper model (1.6 GB, one time) and links the skills into Claude Code. Takes 10–20 minutes on first run; run it again any time, it skips what's already there.
+3. Close the window, open a new terminal and restart Claude Code. The skills show up as `/awk-auto-cut`, `/awk-captions` and so on.
 
 ## Install (macOS)
 **Option A: Git**
@@ -88,7 +97,7 @@ Add your photos as `studio/public/brand/avatar.png` (round, 512×512) and `studi
 
 ## Requirements
 - [Claude Code](https://claude.com/claude-code) (needs a paid Claude plan)
-- macOS (Apple Vision for face tracking / matte; Xcode command line tools to build it)
+- Windows 10/11 (`install.ps1` sets everything up) or macOS (Xcode command line tools for Apple Vision)
 - ffmpeg, whisper.cpp, Node 18+, Python 3.9+
 - [Remotion](https://www.remotion.dev) is free for individuals and teams of up to 3 people; larger companies need a Remotion company license.
 

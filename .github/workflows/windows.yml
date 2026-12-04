@@ -1,0 +1,58 @@
+# Installs awk-studio on a fresh Windows machine and runs the main skills on a small test video,
+# so a change that breaks Windows shows up here before students hit it.
+name: Windows test
+on:
+  push:
+    branches: [main]
+    paths: ["install.ps1", "lib/**", "tools/**", "skills/**", "studio/package*.json", ".github/workflows/windows.yml"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      AWK_WHISPER_MODEL: ${{ github.workspace }}\ggml-tiny.en.bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: ffmpeg (the runner has no winget)
+        run: choco install ffmpeg -y --no-progress
+      - name: Install (install.ps1)
+        shell: pwsh
+        run: |
+          curl.exe -L --fail -o "$env:AWK_WHISPER_MODEL" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin
+          ./install.ps1
+      - name: Make a test video with speech (Windows text-to-speech)
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $s.SetOutputToWaveFile("$PWD\voice.wav")
+          $s.Speak("Hello friends. Today we learn video editing.")
+          $s.Speak("Um.")
+          Start-Sleep -Milliseconds 10
+          $s.Speak("This line has a long pause before it. Follow for more.")
+          $s.Dispose()
+          ffmpeg -v error -f lavfi -i "testsrc2=size=1280x720:rate=30" -i voice.wav -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac test.mp4
+      - name: Run skills in Git Bash, the way Claude Code does
+        shell: bash
+        run: |
+          export PATH="$HOME/.awk/bin:$PATH"
+          python3 -c "import sys, mediapipe; print(sys.version, mediapipe.__version__)"
+          K=~/.claude/skills
+          python3 $K/awk-auto-cut/scripts/autocut.py test.mp4 --lang en -o cut.mp4
+          python3 $K/awk-captions/scripts/captions.py cut.mp4 --lang en --json-only
+          python3 $K/awk-reframe/scripts/reframe.py test.mp4 --fast -o reframed.mp4
+          python3 $K/awk-multi-export/scripts/export.py cut.mp4 --name ci || echo "multi-export needs a different input (non-fatal)"
+          ls -la *.mp4 *.json || true
+          test -s cut.mp4 && test -s reframed.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-test-output
+          path: |
+            *.mp4
+            *.json
+          if-no-files-found: ignore

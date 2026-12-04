@@ -6,8 +6,30 @@ ROOT = Path(__file__).resolve().parents[1]          # awk-studio/
 STUDIO = ROOT / "studio"                             # Remotion project
 SFX_DIR = ROOT / "sfx"
 VISION = ROOT / "tools" / "awkvision"              # built from tools/awkvision.swift on first use
+MP_VISION = ROOT / "tools" / "mpvision.py"          # MediaPipe version for Windows / Linux
 MODEL = Path(os.environ.get("AWK_WHISPER_MODEL", "~/whisper-models/ggml-large-v3-turbo.bin")).expanduser()
 FPS = 30
+IS_MAC, IS_WIN = sys.platform == "darwin", os.name == "nt"
+
+if IS_WIN:
+    # Hindi text in the console instead of a UnicodeEncodeError
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    # npx / npm are .cmd files on Windows: find them on PATH so subprocess.run(["npx", ...]) works in every skill
+    _Popen = subprocess.Popen
+
+    class _WinPopen(_Popen):
+        def __init__(self, args, *a, **k):
+            if isinstance(args, (list, tuple)) and args and not k.get("shell"):
+                exe = shutil.which(str(args[0]))
+                if exe:
+                    args = [exe, *args[1:]]
+            super().__init__(args, *a, **k)
+
+    subprocess.Popen = _WinPopen
 
 
 def run(cmd, quiet=True):
@@ -46,7 +68,8 @@ def has_audio(path) -> bool:
 def check_tools(*names):
     missing = [n for n in names if not shutil.which(n)]
     if missing:
-        raise SystemExit(f"missing tools: {', '.join(missing)} (brew install {' '.join(missing)})")
+        hint = "run install.ps1 again" if IS_WIN else f"brew install {' '.join(missing)}"
+        raise SystemExit(f"missing tools: {', '.join(missing)} ({hint})")
 
 
 def transcribe(media, lang="hi", cache=True):
@@ -98,7 +121,7 @@ def stage(src, name=None):
     dst = d / (name or Path(src).name.replace(" ", "_"))
     if not dst.exists() or dst.stat().st_size != Path(src).stat().st_size:
         dst.unlink(missing_ok=True)
-        if subprocess.run(["cp", "-c", str(src), str(dst)]).returncode != 0:
+        if not IS_MAC or subprocess.run(["cp", "-c", str(src), str(dst)]).returncode != 0:
             shutil.copy2(src, dst)
     return f"_in/{dst.name}"
 
@@ -119,10 +142,16 @@ def vision(src, fast=False):
     mask = src.with_suffix(src.suffix + ".matte.mp4"); faces = src.with_suffix(src.suffix + ".faces.json")
     if mask.exists() and faces.exists() and mask.stat().st_mtime > src.stat().st_mtime:
         return mask, faces
-    if not VISION.exists():
-        run(["xcrun", "swiftc", "-O", "-o", VISION, VISION.with_suffix(".swift")])
-    print("matte + face track (Apple Vision)…")
-    run([VISION, src, mask, faces] + (["--fast"] if fast else []))
+    use_apple = IS_MAC and os.environ.get("AWK_VISION", "apple") != "mediapipe"
+    if use_apple and not VISION.exists():
+        if subprocess.run(["xcrun", "swiftc", "-O", "-o", str(VISION), str(VISION.with_suffix(".swift"))]).returncode != 0:
+            use_apple = False
+    if use_apple:
+        print("matte + face track (Apple Vision)…")
+        run([VISION, src, mask, faces] + (["--fast"] if fast else []))
+    else:
+        print("matte + face track (MediaPipe)…")
+        run([sys.executable, MP_VISION, src, mask, faces] + (["--fast"] if fast else []))
     return mask, faces
 
 def face_track(faces_json, dur):

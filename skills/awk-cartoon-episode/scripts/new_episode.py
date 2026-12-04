@@ -27,7 +27,7 @@ def main():
     dst = (Path(a.parent).expanduser() if a.parent else src.parent) / a.slug
     if dst.exists():
         raise SystemExit(f"{dst} already exists")
-    if subprocess.run(["cp", "-cR", str(src), str(dst)]).returncode != 0:
+    if sys.platform != "darwin" or subprocess.run(["cp", "-cR", str(src), str(dst)]).returncode != 0:
         shutil.copytree(src, dst, symlinks=True)
     for rel in t.get("skip", []):
         p = dst / rel
