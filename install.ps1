@@ -65,10 +65,12 @@ if ($env:GITHUB_ENV) { Add-Content $env:GITHUB_ENV "PYTHONUTF8=1" }
 # 3. whisper.cpp (speech to text)
 if (-not (Has "whisper-cli")) {
   Say "downloading whisper.cpp"
-  $rel = Invoke-RestMethod "https://api.github.com/repos/ggml-org/whisper.cpp/releases/latest" -Headers @{ "User-Agent" = "awk-studio-installer" }
-  $asset = $rel.assets | Where-Object { $_.name -eq "whisper-bin-x64.zip" } | Select-Object -First 1
-  if (-not $asset) { throw "whisper-bin-x64.zip not found in the latest whisper.cpp release" }
-  $zip = Join-Path $env:TEMP "whisper-bin-x64.zip"
+  # Windows builds are attached to the build releases (e.g. b5907), not always to the tagged one: take the newest that has them
+  $want = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "whisper-bin-win-cpu-arm64.zip" } else { "whisper-bin-x64.zip" }
+  $rels = Invoke-RestMethod "https://api.github.com/repos/ggml-org/whisper.cpp/releases?per_page=30" -Headers @{ "User-Agent" = "awk-studio-installer" }
+  $asset = $rels | ForEach-Object { $_.assets } | Where-Object { $_.name -eq $want } | Select-Object -First 1
+  if (-not $asset) { throw "$want not found in the recent whisper.cpp releases" }
+  $zip = Join-Path $env:TEMP $want
   Invoke-WebRequest $asset.browser_download_url -OutFile $zip
   $wdir = Join-Path $Awk "whisper"
   if (Test-Path $wdir) { Remove-Item -Recurse -Force $wdir }
