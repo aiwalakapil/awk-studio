@@ -43,7 +43,7 @@ export const Captions: React.FC<CaptionProps> = ({src, chunks, position, size}) 
 	);
 };
 
-// ---------- step clip: chapter sting + clip + badge + "ban gaya" tail ----------
+// ---------- step clip: chapter sting + clip + badge + "done" tail ----------
 export type StepClipProps = {src: string; start: number; end: number; step: number; total: number; title: string; done: string};
 export const INTRO = 45; // 1.5 s chapter card
 export const TAIL = 75; // 2.5 s done card overlay at the end of the clip

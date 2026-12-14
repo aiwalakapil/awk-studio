@@ -4,7 +4,7 @@
 Usage:
   export.py MASTER.mp4 [-d OUTDIR] [--name Day9] [--end-ig ig_end.mp4] [--end-yt yt_end.mp4] [--wide]
 
-  IG_<name>.mp4     1080x1920, high quality, + --end-ig clip (e.g. "comment karo" CTA)
+  IG_<name>.mp4     1080x1920, high quality, + --end-ig clip (e.g. "comment below" CTA)
   YT_<name>.mp4     1080x1920, + --end-yt clip (e.g. "Subscribe" ending)
   WA_<name>.mp4     720x1280, small file for WhatsApp channel (kept under 16 MB if possible)
   YTwide_<name>.mp4 1920x1080 with blurred sides (--wide)

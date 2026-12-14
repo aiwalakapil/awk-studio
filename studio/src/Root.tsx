@@ -17,13 +17,13 @@ export const Root: React.FC = () => (
 		{/* ---- course-look pack ---- */}
 		<Composition id="IntroSting" component={IntroSting} durationInFrames={90} fps={FPS} width={W} height={H} />
 		<Composition id="TitleCard" component={TitleCard} durationInFrames={150} fps={FPS} width={W} height={H}
-			defaultProps={{lecture: 4, title: 'Editing + Cover', result: 'Pehli reel POST 🎉', part: 'BOOTCAMP'}} />
+			defaultProps={{lecture: 4, title: 'Editing + Cover', result: 'First reel POSTED 🎉', part: 'BOOTCAMP'}} />
 		<Composition id="ChapterCard" component={ChapterCard} durationInFrames={75} fps={FPS} width={W} height={H}
 			defaultProps={{step: 2, total: 6, title: 'Auto captions'}} />
 		<Composition id="StepBadge" component={StepBadge} durationInFrames={60} fps={FPS} width={W} height={H}
 			defaultProps={{step: 2, total: 6, title: 'Auto captions'}} />
 		<Composition id="WinBurst" component={WinBurst} durationInFrames={90} fps={FPS} width={W} height={H}
-			defaultProps={{text: 'PROUD MOMENT!', sub: 'Tumne bana liya ✅'}} />
+			defaultProps={{text: 'PROUD MOMENT!', sub: 'You made it ✅'}} />
 		<Composition id="PhoneToLaptop" component={PhoneToLaptop} durationInFrames={90} fps={FPS} width={W} height={H} />
 		<Composition id="LowerThird" component={LowerThird} durationInFrames={150} fps={FPS} width={W} height={H}
 			defaultProps={{name: BRAND.name, role: BRAND.role}} />
@@ -37,7 +37,7 @@ export const Root: React.FC = () => (
 
 		{/* ---- step clips ---- */}
 		<Composition id="StepClip" component={StepClip} fps={FPS} width={W} height={H} durationInFrames={300}
-			defaultProps={{src: '', start: 0, end: 10, step: 1, total: 1, title: 'Step', done: 'Ye ban gaya'} as StepClipProps}
+			defaultProps={{src: '', start: 0, end: 10, step: 1, total: 1, title: 'Step', done: 'Step done'} as StepClipProps}
 			calculateMetadata={({props}) => ({durationInFrames: INTRO + Math.max(1, Math.round((props.end - props.start) * FPS))})} />
 
 		{/* ---- effects layers (transparent, composited by effects.py) ---- */}
@@ -48,7 +48,7 @@ export const Root: React.FC = () => (
 			defaultProps={{src: '', srcW: 1920, srcH: 1080, faces: [], duration: 10, width: 1080, height: 1920} as ReframeProps}
 			calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.ceil(props.duration * FPS)), width: props.width, height: props.height})} />
 		<Composition id="Carousel" component={Carousel} fps={FPS} width={1080} height={1350} durationInFrames={300}
-			defaultProps={{slides: [{type: 'hook', title: 'Ek prompt, 7 slides', chip: 'DAY 9'}, {type: 'cta', title: 'Save karo'}], series: 'AI WALA KAPIL'} as CarouselProps}
+			defaultProps={{slides: [{type: 'hook', title: 'One prompt, 7 slides', chip: 'DAY 9'}, {type: 'cta', title: 'Save this'}], series: 'AI WALA KAPIL'} as CarouselProps}
 			calculateMetadata={({props}) => ({durationInFrames: props.slides.length * SLIDE_F + 60})} />
 		{/* ---- 3D intros (props: text, colours; size from --width/--height) ---- */}
 		<Composition id="Logo3D" component={Logo3D} durationInFrames={LOGO3D_LEN} fps={FPS} width={W} height={H} defaultProps={defaultLogo as Logo3DProps} />

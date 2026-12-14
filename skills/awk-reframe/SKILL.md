@@ -1,6 +1,6 @@
 ---
 name: awk-reframe
-description: Convert a landscape (16:9) video to vertical 9:16, square 1:1 or 4:5 while keeping the speaker's face in frame with smooth face tracking. Use for "16:9 se reel banao", "vertical karo", "reframe", "crop to 9:16", "podcast clip to short", "lecture clip to reel".
+description: Convert a landscape (16:9) video to vertical 9:16, square 1:1 or 4:5 while keeping the speaker's face in frame with smooth face tracking. Use for "turn 16:9 into a reel", "make it vertical", "reframe", "crop to 9:16", "podcast clip to short", "lecture clip to reel". Requests in Hindi or Hinglish work too.
 ---
 
 # Reframe (AI Wala Kapil Studio)

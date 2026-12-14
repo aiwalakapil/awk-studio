@@ -7,7 +7,7 @@ Usage:
 
 1. Without --steps it listens for "Step 2…" / "स्टेप दो…" in the recording (the recording
    rule: pause 1 sec and say "Step N" at every new step) and writes LECTURE.steps.json:
-   [{"step": 1, "start": 63.2, "end": 241.0, "title": "…", "done": "Ye ban gaya"}]
+   [{"step": 1, "start": 63.2, "end": 241.0, "title": "…", "done": "Step done"}]
    Edit titles / times there, then run again with --steps.
 2. Each clip = 1.5 s chapter card + the step + "STEP n/N" badge + a "✅ done" card at the end.
    Named L09_S03_<slug>.mp4.
@@ -43,7 +43,7 @@ def detect(words, total):
                 marks.append({"step": n, "start": round(max(0, w["s"] - 0.4), 2), "title": title[:40]})
     for k, m in enumerate(marks):
         m["end"] = marks[k + 1]["start"] if k + 1 < len(marks) else round(total, 2)
-        m["done"] = "Ye ban gaya"
+        m["done"] = "Step done"
     return marks
 
 
@@ -80,7 +80,7 @@ def main():
             continue
         name = outdir / f"L{a.lecture:02d}_S{s['step']:02d}_{slug(s['title'])}.mp4"
         props = {"src": staged, "start": s["start"], "end": s["end"], "step": s["step"], "total": n,
-                 "title": s["title"], "done": s.get("done", "Ye ban gaya")}
+                 "title": s["title"], "done": s.get("done", "Step done")}
         awk.remotion_render("StepClip", name, props, ["--crf=20"])
         print(f"  ✓ {name.name}  ({s['end'] - s['start']:.0f}s)")
     print("clips in", outdir)

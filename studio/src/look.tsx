@@ -90,7 +90,7 @@ export const IntroSting: React.FC = () => {
 
 // ---------- 2. Title card (5 s) ----------
 export type TitleProps = {lecture: number; title: string; result: string; part?: string; label?: string; resultLabel?: string};
-export const TitleCard: React.FC<TitleProps> = ({lecture, title, result, part = '', label, resultLabel = 'Aaj ka result:'}) => {
+export const TitleCard: React.FC<TitleProps> = ({lecture, title, result, part = '', label, resultLabel = "Today's result:"}) => {
 	const f = useCurrentFrame();
 	const num = sp(f, 0, 10);
 	const bar = ramp(f, 20, 45);
@@ -156,7 +156,7 @@ export const StepBadge: React.FC<ChapterProps> = ({step, total, title}) => {
 };
 
 // ---------- 5. Win burst (transparent, 3 s) ----------
-export const WinBurst: React.FC<{text?: string; sub?: string}> = ({text = 'PROUD MOMENT!', sub = 'Tumne bana liya ✅'}) => {
+export const WinBurst: React.FC<{text?: string; sub?: string}> = ({text = 'PROUD MOMENT!', sub = 'You made it ✅'}) => {
 	const f = useCurrentFrame();
 	const pop = sp(f, 2, 9, 0.6);
 	const fade = 1 - ramp(f, 72, 90);
@@ -185,7 +185,7 @@ export const WinBurst: React.FC<{text?: string; sub?: string}> = ({text = 'PROUD
 };
 
 // ---------- 6. Phone → Laptop switch card (3 s) ----------
-export const PhoneToLaptop: React.FC = () => {
+export const PhoneToLaptop: React.FC<{phone?: string; laptop?: string}> = ({phone = 'Phone users: stop here', laptop = 'Laptop users: keep going'}) => {
 	const f = useCurrentFrame();
 	const left = sp(f, 0);
 	const tick = sp(f, 14, 8);
@@ -202,10 +202,10 @@ export const PhoneToLaptop: React.FC = () => {
 		<AbsoluteFill>
 			<BrandBg />
 			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 70}}>
-				{icon('📱', 'Phone wale yahan tak', left,
+				{icon('📱', phone, left,
 					<div style={{position: 'absolute', top: -36, right: -36, width: 120, height: 120, borderRadius: '50%', background: C.green, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 70, transform: `scale(${tick})`, color: C.ink, fontWeight: 900}}>✓</div>)}
 				<div style={{fontFamily: FONT, fontWeight: 900, fontSize: 140, color: C.green, opacity: arrow, transform: `translateX(${(arrow - 1) * 60}px)`}}>→</div>
-				{icon('💻', 'Ab laptop wale', right)}
+				{icon('💻', laptop, right)}
 			</AbsoluteFill>
 		</AbsoluteFill>
 	);
@@ -234,7 +234,7 @@ export const LowerThird: React.FC<{name: string; role: string}> = ({name, role})
 };
 
 // ---------- 8. End card (6 s) ----------
-export const EndCard: React.FC<{next: string}> = ({next}) => {
+export const EndCard: React.FC<{next: string; line?: string; nextLabel?: string}> = ({next, line = 'You made it today!', nextLabel = 'Next class:'}) => {
 	const f = useCurrentFrame();
 	const sub = sp(f, 10, 9);
 	const pulse = 1 + Math.sin(f / 5) * 0.03;
@@ -243,10 +243,10 @@ export const EndCard: React.FC<{next: string}> = ({next}) => {
 			<BrandBg />
 			<Cutout style={{position: 'absolute', left: 40, bottom: 0, transform: `translateY(${(1 - sp(f, 0, 14)) * 400}px)`, filter: `drop-shadow(0 0 50px ${C.green}66)`}} />
 			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', gap: 50, paddingLeft: 640}}>
-				<Rise text="Aaj tumne bana liya!" size={92} />
+				<Rise text={line} size={92} />
 				<div style={{transform: `scale(${sub * pulse})`, padding: '28px 70px', borderRadius: 999, background: '#FF0033', color: C.white, fontFamily: FONT, fontWeight: 900, fontSize: 64, boxShadow: '0 20px 60px rgba(255,0,51,0.45)'}}>🔔 SUBSCRIBE</div>
 				<div style={{opacity: ramp(f, 30, 45), fontFamily: FONT, fontWeight: 800, fontSize: 48, color: C.mute}}>
-					Agli class: <span style={{color: C.green}}>{next}</span>
+					{nextLabel} <span style={{color: C.green}}>{next}</span>
 				</div>
 			</AbsoluteFill>
 		</AbsoluteFill>

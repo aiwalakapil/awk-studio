@@ -148,7 +148,7 @@ const Apps: React.FC<{p: any}> = ({p}) => {
 		<AbsoluteFill>
 			<Phone x={560}>
 				<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(160deg,#1c3b30,#0b1712)', padding: '110px 40px'}}>
-					<div style={{...H(30, C.mute), fontWeight: 700, marginBottom: 30}}>Install karo 👇</div>
+					<div style={{...H(30, C.mute), fontWeight: 700, marginBottom: 30}}>{p.label ?? 'Install these 👇'}</div>
 					{items.map((it, i) => {
 						const s = sp((t - it.at) * FPS, 0, 12, 0.6);
 						return (
@@ -325,14 +325,15 @@ const Profile: React.FC<{p: any}> = ({p}) => {
 	);
 };
 
-const Sawaal: React.FC<{p: any}> = ({p}) => {
+// Q&A break. Beat type "question" (the old name "sawaal", Hindi for question, still works). Override text with title, sub, q.
+const Question: React.FC<{p: any}> = ({p}) => {
 	const f = useCurrentFrame();
 	const pulse = 1 + Math.sin(f / 5) * 0.04;
 	return (
 		<AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, ${C.green}33, ${C.ink} 65%)`, alignItems: 'center', justifyContent: 'center', gap: 34}}>
 			<div style={{fontSize: 170, transform: `scale(${pop(f) * pulse})`}}>❓</div>
-			<div style={{...H(120, C.yellow), transform: `scale(${pop(f, 3)})`}}>SAWAAL TIME</div>
-			<div style={{...H(54), opacity: ramp(f, 8, 18)}}>Kapil live aa rahe hain 🎙️</div>
+			<div style={{...H(120, C.yellow), transform: `scale(${pop(f, 3)})`}}>{p.title ?? 'QUESTION TIME'}</div>
+			<div style={{...H(54), opacity: ramp(f, 8, 18)}}>{p.sub ?? 'Kapil is coming live 🎙️'}</div>
 			{p.q ? <div style={{padding: '18px 44px', borderRadius: 999, background: C.green, color: C.ink, fontFamily: FONT, fontWeight: 900, fontSize: 48, opacity: ramp(f, 14, 24)}}>{p.q}</div> : null}
 		</AbsoluteFill>
 	);
@@ -342,7 +343,7 @@ const NextClass: React.FC<{p: any}> = ({p}) => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', gap: 30}}>
-			<div style={{...H(44, C.mute), letterSpacing: 6}}>AGLI CLASS</div>
+			<div style={{...H(44, C.mute), letterSpacing: 6}}>{p.label ?? 'NEXT CLASS'}</div>
 			<div style={{...H(120), transform: `scale(${pop(f)})`}}>{p.title}</div>
 			<div style={{padding: '18px 46px', borderRadius: 999, background: C.yellow, color: C.ink, fontFamily: FONT, fontWeight: 900, fontSize: 56, transform: `scale(${pop(f, 6)})`}}>{p.date}</div>
 			<div style={{padding: '22px 60px', borderRadius: 999, background: '#FF0033', color: C.white, fontFamily: FONT, fontWeight: 900, fontSize: 56, transform: `scale(${pop(f, 14) * (1 + Math.sin(f / 5) * 0.03)})`, marginTop: 20}}>🔔 SUBSCRIBE</div>
@@ -352,14 +353,14 @@ const NextClass: React.FC<{p: any}> = ({p}) => {
 
 const FullMedia: React.FC<{p: any}> = ({p}) => <AbsoluteFill style={{background: '#000'}}><MediaView m={p} style={{objectFit: p.fit ?? 'contain'}} /></AbsoluteFill>;
 
-const BEATS: Record<string, React.FC<{p: any}>> = {hero: Hero, counter: Counter, ticks: Ticks, credits: Credits, montage: Montage, roadmap: Roadmap, apps: Apps, browser: Browser, card: Card, chat: Chat, split: Split, chart: Chart, checklist: Checklist, phoneImage: PhoneImage, profile: Profile, sawaal: Sawaal, next: NextClass, media: FullMedia};
+const BEATS: Record<string, React.FC<{p: any}>> = {hero: Hero, counter: Counter, ticks: Ticks, credits: Credits, montage: Montage, roadmap: Roadmap, apps: Apps, browser: Browser, card: Card, chat: Chat, split: Split, chart: Chart, checklist: Checklist, phoneImage: PhoneImage, profile: Profile, question: Question, sawaal: Question, next: NextClass, media: FullMedia};
 
 export const Lesson: React.FC<LessonProps> = ({audio, duration, beats, chunks, captions = true}) => {
 	const f = useCurrentFrame();
 	const t = f / FPS;
 	const sorted = [...beats].sort((a, b) => a.t - b.t);
 	const cur = chunks.find((c) => t >= c.s && t < c.e + 0.15);
-	const inSawaal = sorted.some((b) => b.type === 'sawaal' && t >= b.t && t < (b.end ?? duration));
+	const inQuestion = sorted.some((b) => (b.type === 'question' || b.type === 'sawaal') && t >= b.t && t < (b.end ?? duration));
 	return (
 		<AbsoluteFill style={{background: C.ink}}>
 			<BrandBg />
@@ -376,7 +377,7 @@ export const Lesson: React.FC<LessonProps> = ({audio, duration, beats, chunks, c
 					</Sequence>
 				);
 			})}
-			{captions && cur && !inSawaal ? (
+			{captions && cur && !inQuestion ? (
 				<AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 36}}>
 					<CaptionLine key={cur.s} chunk={cur} t={t} size={46} />
 				</AbsoluteFill>

@@ -1,6 +1,6 @@
 ---
 name: awk-audio-master
-description: Final audio mix for a video - clean the voice, add a music bed that ducks under speech, and hit -14 LUFS / -1.5 dB true peak for Instagram and YouTube. Use for "audio theek karo", "music add karo", "ducking", "loudness", "final mix", "awaaz saaf karo".
+description: Final audio mix for a video - clean the voice, add a music bed that ducks under speech, and hit -14 LUFS / -1.5 dB true peak for Instagram and YouTube. Use for "fix the audio", "add music", "ducking", "loudness", "final mix", "clean up the voice". Requests in Hindi or Hinglish work too.
 ---
 
 # Audio master (AI Wala Kapil Studio)

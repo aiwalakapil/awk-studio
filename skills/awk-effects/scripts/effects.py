@@ -7,7 +7,7 @@ Usage:
 
 cues.json  (t = seconds, or "@word" / "@word+0.3" = when that word is spoken)
 [
-  {"fx": "title-behind",  "t": 0.2, "dur": 2.5, "props": {"text": "AI SE|KAMAI"}},
+  {"fx": "title-behind",  "t": 0.2, "dur": 2.5, "props": {"text": "EARN|WITH AI"}},
   {"fx": "glass-widgets", "t": "@views", "dur": 3, "props": {"items": [{"icon": "🔥", "title": "Views", "value": "4.2L"}]}},
   {"fx": "transition",    "t": 9.8, "dur": 0.4, "props": {"kind": "whip"}}
 ]

@@ -5,10 +5,10 @@ Usage:
   whiteboard.py board.json [-o OUT.mp4] [--still SECONDS]
 
 board.json:
-{"voice": "rule72.mp3", "lang": "hi", "vertical": false, "footnote": "*approx · guaranteed nahi",
+{"voice": "rule72.mp3", "lang": "hi", "vertical": false, "footnote": "*approx · not guaranteed",
  "pages_at": [12.4],                       # seconds when the camera pans to the next page (page 2 starts at x = 1920)
  "items": [
-   {"text": "Paisa DOUBLE kab hoga?", "at": 0.1, "x": 150, "y": 190, "size": 104, "bold": true},
+   {"text": "When does money DOUBLE?", "at": 0.1, "x": 150, "y": 190, "size": 104, "bold": true},
    {"shape": "bulb", "at": "@सवाल", "x": 1720, "y": 360, "s": 1, "color": "orange"},
    {"text": "RULE OF 72", "at": 3.5, "x": 230, "y": 470, "size": 160, "color": "blue", "bold": true},
    {"shape": "box", "at": 4.6, "x": 190, "y": 315, "w": 990, "h": 210, "color": "blue"},
@@ -17,7 +17,7 @@ board.json:
    {"shape": "moneybag", "at": 13.1, "x": 2230, "y": 880, "s": 0.55},
    {"path": "M 0 0 Q 50 -40 100 0", "at": 14, "x": 2400, "y": 500, "s": 2, "color": "green"}
  ]}
-"at": seconds or "@word" (spoken word in the voice). "until" is optional (auto from length).
+"at": seconds or "@word" (spoken word in the voice, as whisper writes it: Devanagari for Hindi, e.g. "@सवाल" = "question"). "until" is optional (auto from length).
 Shapes: circle, box, underline, arrow, check, cross, bulb, moneybag, coin, star, house, up, down.
 Colours: ink, blue, red, green, orange, purple or #hex. Board is 1920x1080 per page (1080x1920 when vertical).
 """

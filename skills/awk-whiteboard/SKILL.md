@@ -16,4 +16,4 @@ Board format, shapes and colours: see the header of `scripts/whiteboard.py`. Eac
 2. Plan the board like a teacher: title top-left, one idea at a time, big numbers, a circle or underline on the answer, an arrow to the next idea. Max ~10 items per page.
 3. Time items with `"at": "@word"` so the pen moves exactly when the word is spoken; give long sentences an `"until"`.
 4. Render stills at 3–4 moments, look at them (overlaps? text off the board?), then render.
-5. Add a footnote for money claims ("approx · guaranteed nahi"). Then **awk-captions** (optional) and **awk-audio-master**.
+5. Add a footnote for money claims ("approx · not guaranteed"; for a Hindi audience it can be Hinglish, e.g. "approx · guaranteed nahi"). Then **awk-captions** (optional) and **awk-audio-master**.

@@ -1,6 +1,6 @@
 ---
 name: awk-multi-export
-description: Export one finished edit as Instagram reel, YouTube Short (with a different ending), WhatsApp-sized file and an optional 16:9 YouTube version with blurred sides. Use for "sab platform ke liye export", "IG aur YT version", "WhatsApp ke liye chhota karo", "export".
+description: Export one finished edit as Instagram reel, YouTube Short (with a different ending), WhatsApp-sized file and an optional 16:9 YouTube version with blurred sides. Use for "export for all platforms", "IG and YT versions", "make it small for WhatsApp", "export". Requests in Hindi or Hinglish work too.
 ---
 
 # Multi-export (AI Wala Kapil Studio)

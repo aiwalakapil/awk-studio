@@ -5,15 +5,16 @@ Usage:
   carousel.py carousel.json [-d OUTDIR] [--video] [--only 3]
 
 carousel.json:
-{"series": "DAY 9 · AI SE CAROUSEL", "handle": "@aiwalakapil",
+{"series": "DAY 9 · CAROUSELS WITH AI", "handle": "@aiwalakapil",
  "slides": [
-  {"type": "hook",    "chip": "DAY 9", "title": "Reels pe views nahi aa rahe?", "sub": "Carousel try karo", "image": "photo.png"},
-  {"type": "point",   "n": 1, "icon": "🎯", "title": "Pehli slide = hook", "body": "Sawaal ya bold claim, max 8 shabd"},
-  {"type": "list",    "title": "7 slides ka formula", "items": ["Hook", "Problem", "3 points", "Example", "CTA"]},
-  {"type": "compare", "title": "Reel vs Carousel", "left": {"head": "Sirf reel", "items": ["..."]}, "right": {"head": "Reel + carousel", "items": ["..."]}},
-  {"type": "quote",   "text": "Reel dikhati hai, carousel yaad rakhwata hai", "by": "AI Wala Kapil"},
-  {"type": "cta",     "title": "Save karo 🔖", "sub": "Kal ke post ke liye", "actions": ["🔖 Save", "↗ Share", "➕ Follow"]}
+  {"type": "hook",    "chip": "DAY 9", "title": "Not getting views on your reels?", "sub": "Try a carousel", "image": "photo.png"},
+  {"type": "point",   "n": 1, "icon": "🎯", "title": "Slide 1 = hook", "body": "A question or a bold claim, max 8 words"},
+  {"type": "list",    "title": "The 7-slide formula", "items": ["Hook", "Problem", "3 points", "Example", "CTA"]},
+  {"type": "compare", "title": "Reel vs Carousel", "left": {"head": "Reel only", "items": ["..."]}, "right": {"head": "Reel + carousel", "items": ["..."]}},
+  {"type": "quote",   "text": "A reel shows it, a carousel makes them remember it", "by": "AI Wala Kapil"},
+  {"type": "cta",     "title": "Save this 🔖", "sub": "For your next post", "actions": ["🔖 Save", "↗ Share", "➕ Follow"]}
  ]}
+Slide texts can be in any language (e.g. Hinglish for a Hindi audience).
 Slide types: hook, point, list, compare, quote, cta. Local image paths are copied in automatically.
 """
 import argparse, json, subprocess, sys

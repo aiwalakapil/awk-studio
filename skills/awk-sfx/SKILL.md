@@ -1,6 +1,6 @@
 ---
 name: awk-sfx
-description: Add sound effects (whoosh on cuts, pop on captions, riser, hit, ding, success) to a video at the right moments and mix them under the voice. Use for "SFX lagao", "sound effects", "whoosh on cuts", "pop sound on text", "sound design".
+description: Add sound effects (whoosh on cuts, pop on captions, riser, hit, ding, success) to a video at the right moments and mix them under the voice. Use for "add SFX", "sound effects", "whoosh on cuts", "pop sound on text", "sound design". Requests in Hindi or Hinglish work too.
 ---
 
 # SFX placer (AI Wala Kapil Studio)

@@ -5,10 +5,13 @@ Usage:
   render_look.py lecture.json [-d OUTDIR] [--only TitleCard,EndCard] [--stills-only]
 
 lecture.json:
-  {"lecture": 4, "title": "Editing + Cover", "result": "Pehli reel POST 🎉", "part": "BOOTCAMP",
+  {"lecture": 4, "title": "Editing + Cover", "result": "First reel POSTED 🎉", "part": "BOOTCAMP",
    "next": "Growth System", "steps": ["Cuts", "Auto captions", "Text hook", "Music + SFX", "Cover", "POST"],
-   "win": {"text": "PROUD MOMENT!", "sub": "Pehli reel live ✅"},
+   "win": {"text": "PROUD MOMENT!", "sub": "First reel live ✅"},
    "name": "…", "role": "…"}          # optional; default comes from studio/src/brand.json
+  Optional on-screen text (English defaults; write them in the creator's language, e.g. Hinglish):
+   "resultLabel": "Today's result:", "phone": "Phone users: stop here", "laptop": "Laptop users: keep going",
+   "endLine": "You made it today!", "nextLabel": "Next class:"
 
 Output (OUTDIR, default ./L04_look/):
   video  (mp4):  00_IntroSting, 01_TitleCard, Chapter_S01…, PhoneToLaptop, 99_EndCard
@@ -48,7 +51,11 @@ def main():
     title = {"lecture": n, "title": L["title"], "result": L.get("result", ""), "part": L.get("part", "")}
     if L.get("label"):
         title["label"] = L["label"]   # e.g. "CLASS 0" for the bootcamp
+    if "resultLabel" in L: title["resultLabel"] = L["resultLabel"]
     end = {"next": L.get("next", "")}
+    if "endLine" in L: end["line"] = L["endLine"]
+    if "nextLabel" in L: end["nextLabel"] = L["nextLabel"]
+    phone = {k: L[k] for k in ("phone", "laptop") if k in L}
 
     # stills for OBS
     if want("TitleCard"): still("TitleCard", out / "TitleCard.png", title, 120)
@@ -66,7 +73,7 @@ def main():
         p = {"step": i, "total": total, "title": s}
         if want("ChapterCard"): jobs.append(("ChapterCard", out / f"Chapter_S{i:02d}.mp4", p, []))
         if want("StepBadge"): jobs.append(("StepBadge", out / f"StepBadge_S{i:02d}.mov", p, ALPHA))
-    if want("PhoneToLaptop"): jobs.append(("PhoneToLaptop", out / "PhoneToLaptop.mp4", {}, []))
+    if want("PhoneToLaptop"): jobs.append(("PhoneToLaptop", out / "PhoneToLaptop.mp4", phone, []))
     if want("WinBurst"): jobs.append(("WinBurst", out / "WinBurst.mov", L.get("win", {}), ALPHA))
     if want("LowerThird"):
         brand = json.loads((awk.STUDIO / "src" / "brand.json").read_text())

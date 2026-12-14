@@ -1,6 +1,6 @@
 ---
 name: awk-captions
-description: Burn word-by-word highlight captions (Devanagari Hindi, Roman Hinglish or English) into a video with the AI Wala Kapil look, using whisper timings and Remotion. Use for "captions lagao", "subtitles", "auto captions", "word highlight captions", "Hindi captions".
+description: Burn word-by-word highlight captions (Devanagari Hindi, Roman Hinglish or English) into a video with the AI Wala Kapil look, using whisper timings and Remotion. Use for "add captions", "subtitles", "auto captions", "word highlight captions", "Hindi captions". Requests in Hindi or Hinglish work too.
 ---
 
 # Captions (AI Wala Kapil Studio)

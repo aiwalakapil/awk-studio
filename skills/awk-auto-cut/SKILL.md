@@ -1,6 +1,6 @@
 ---
 name: awk-auto-cut
-description: Auto-cut a talking-head or lecture video - removes silences, pauses, filler sounds and repeated (bad) takes using whisper + ffmpeg. Use when the user says "silence kaato", "cut the pauses", "raw video clean karo", "jump cuts", "auto edit my raw", or gives a raw recording to tighten.
+description: Auto-cut a talking-head or lecture video - removes silences, pauses, filler sounds and repeated (bad) takes using whisper + ffmpeg. Use when the user says "cut the silences", "cut the pauses", "clean up my raw video", "jump cuts", "auto edit my raw", or gives a raw recording to tighten. Requests in Hindi or Hinglish work too.
 ---
 
 # Auto-cut (AI Wala Kapil Studio)
@@ -17,7 +17,7 @@ Options: `--join-gap 0.1` (max quiet left at each join, so joined takes flow) ·
 ## What it does
 1. whisper.cpp word timings (cached as `RAW.mp4.hi.words.json`).
 2. ffmpeg `silencedetect` → speech chunks.
-3. Drops chunks that are only fillers (umm, अं, हम्म…; "हम" is kept — it means "we"), short noises, and **retakes**: a chunk whose opening words are repeated in one of the next two chunks (the recording rule "galti ho to 3 sec chup, wahi line dobara").
+3. Drops chunks that are only fillers (umm, अं, हम्म…; "हम" is kept — it means "we"), short noises, and **retakes**: a chunk whose opening words are repeated in one of the next two chunks (the recording rule: "made a mistake? stay silent for 3 sec, then say the same line again").
 4. Renders with 10–15 ms audio fades at every join (no clicks).
 
 Writes `OUT.edl.json`: kept `segments`, `cuts` (times in the new video — feed to **awk-sfx** for whooshes) and every `removed` chunk with its reason.

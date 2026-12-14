@@ -36,7 +36,7 @@ def main():
         problems.append(f"Sentence over 15 words ({len(s.split())}): \"{s[:60]}…\"")
     tags = [t.lower() for t in TAGS.findall(text)]
     if not any(t == "confident" for t in tags):
-        notes.append("No [confident] tag: usually used on the CTA / 'kal Day…' line.")
+        notes.append("No [confident] tag: usually used on the CTA / 'tomorrow, Day…' (कल Day…) line.")
 
     chars = len(text)
     nwords = len(clean.split())

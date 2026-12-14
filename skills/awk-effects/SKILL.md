@@ -1,6 +1,6 @@
 ---
 name: awk-effects
-description: Add scroll-stopping effects to a talking video in one render - stock B-roll cards, speaker tags, text behind the head, glass widgets, spotlight with glitter, ticking checklist, words or photos orbiting the head, clones of the person, ₹ money counter, iPhone notification/toggle, breaking-news cut, freeze-frame name callout, animated bar chart, editing-timeline overlay, 2.5D photo parallax, map fly-to with pin, and transitions (zoom punch, zoom-through, whip, shake, glitch, flash, light leak). Use for "effects lagao", "text behind head", "glass widgets", "spotlight", "checklist animation", "news style", "freeze frame intro", "transition", "/effects".
+description: Add scroll-stopping effects to a talking video in one render - stock B-roll cards, speaker tags, text behind the head, glass widgets, spotlight with glitter, ticking checklist, words or photos orbiting the head, clones of the person, ₹ money counter, iPhone notification/toggle, breaking-news cut, freeze-frame name callout, animated bar chart, editing-timeline overlay, 2.5D photo parallax, map fly-to with pin, and transitions (zoom punch, zoom-through, whip, shake, glitch, flash, light leak). Use for "add effects", "text behind head", "glass widgets", "spotlight", "checklist animation", "news style", "freeze frame intro", "transition", "/effects". Requests in Hindi or Hinglish work too.
 ---
 
 # Effects (AI Wala Kapil Studio)
@@ -19,19 +19,19 @@ python3 ~/.claude/skills/awk-effects/scripts/effects.py VIDEO.mp4 --spec fx.json
  {"fx": "title-behind",  "t": 0.0, "dur": 2.6, "props": {"text": "FREE|CLASS"}},
  {"fx": "orbit-text",    "t": 2.6, "dur": 4.0, "props": {"images": ["~/Pictures/a.png", "~/Pictures/b.png", "~/Pictures/c.png"], "size": 0.25}},
  {"fx": "clone",         "t": 6.9, "dur": 1.6, "props": {"count": 2, "lag": 0.4}},
- {"fx": "edit-timeline", "t": 8.6, "dur": 3.0, "props": {"title": "🎬 Aise video banti hai", "y": 0.6}},
- {"fx": "photo-3d",      "t": 12.0, "dur": 3.0, "props": {"photo": "~/Pictures/creator.png", "label": "Aap bhi creator ✨"}},
+ {"fx": "edit-timeline", "t": 8.6, "dur": 3.0, "props": {"title": "🎬 How a video gets made", "y": 0.6}},
+ {"fx": "photo-3d",      "t": 12.0, "dur": 3.0, "props": {"photo": "~/Pictures/creator.png", "label": "You can be a creator too ✨"}},
  {"fx": "map-flyto",     "t": 15.0, "dur": 3.0, "props": {"image": "~/maps/india.png", "x": 0.27, "y": 0.6, "label": "Mumbai"}},
  {"fx": "transition",    "t": "@फटाफट", "dur": 0.4, "props": {"kind": "zoom-punch"}},
- {"fx": "checklist",     "t": 5.4, "dur": 3.0, "props": {"title": "Kya karna hai", "items": ["Bio link kholo", "Form fill karo", "Submit"], "every": 0.6}},
+ {"fx": "checklist",     "t": 5.4, "dur": 3.0, "props": {"title": "What to do", "items": ["Open the bio link", "Fill the form", "Submit"], "every": 0.6}},
  {"fx": "iphone-ui",     "t": "@DM", "dur": 2.2, "props": {"app": "Instagram", "title": "aiwalakapil", "body": "New message", "icon": "📩"}},
- {"fx": "spotlight",     "t": 10.8, "dur": 2.0, "props": {"label": "Description mein link", "glitter": true}},
+ {"fx": "spotlight",     "t": 10.8, "dur": 2.0, "props": {"label": "Link in the description", "glitter": true}},
  {"fx": "glass-widgets", "t": 13.0, "dur": 3.0, "props": {"items": [{"icon": "🔥", "title": "Views", "value": "4.2L"}]}},
- {"fx": "money-counter", "t": 16.2, "dur": 2.4, "props": {"to": 50000, "label": "Course ki value"}},
+ {"fx": "money-counter", "t": 16.2, "dur": 2.4, "props": {"to": 50000, "label": "Course value"}},
  {"fx": "chart",         "t": 18.8, "dur": 2.6, "props": {"title": "Registrations", "bars": [{"label": "Day 1", "value": 58}, {"label": "Day 2", "value": 111}]}},
- {"fx": "broll",         "t": 19.0, "dur": 2.5, "props": {"video": "~/Envato/lockers.mov", "mode": "card", "label": "Locker rent: ₹3,000/saal"}},
+ {"fx": "broll",         "t": 19.0, "dur": 2.5, "props": {"video": "~/Envato/lockers.mov", "mode": "card", "label": "Locker rent: ₹3,000/year"}},
  {"fx": "tag",           "t": 0.0, "dur": 4.0, "props": {"text": "👤 CUSTOMER"}},
- {"fx": "news-cut",      "t": 21.5, "dur": 2.0, "props": {"headline": "FREE AI class shuru!"}},
+ {"fx": "news-cut",      "t": 21.5, "dur": 2.0, "props": {"headline": "FREE AI class starts!"}},
  {"fx": "freeze-callout","t": 24.0, "dur": 1.6, "props": {"name": "KAPIL", "sub": "AI Wala Kapil"}}
 ]
 ```
@@ -48,7 +48,7 @@ python3 ~/.claude/skills/awk-effects/scripts/effects.py VIDEO.mp4 --spec fx.json
 - Local paths in props (`images`, `image`, `photo`, `video`) are copied into the studio automatically.
 
 ## Workflow for Claude
-1. Transcribe or read the script, pick 4–8 moments (hook in the first 2 s, numbers, lists, CTA). Don't stack effects back to back; 1–3 s each, a breather between.
+1. Transcribe or read the script, pick 4–8 moments (hook in the first 2 s, numbers, lists, CTA). Don't stack effects back to back; 1–3 s each, a breather between. Write on-screen text in the creator's language (e.g. Hinglish for a Hindi audience; the examples above are English); `@word` cues use the word as spoken (Devanagari for Hindi audio, e.g. `@फटाफट`).
 2. Always `--preview T` a few key moments and look at them before the full render.
 3. Order in a reel: **auto-cut → auto-zoom → effects → captions → sfx → audio-master** (zooms and transitions redraw the video, so captions go after).
 4. Text behind head sizes itself to the space above the head; the hair covers the lower part of the last line (that's the look). Short words (≤ 8 letters per line) read best.

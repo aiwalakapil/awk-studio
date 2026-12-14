@@ -10,7 +10,7 @@ Free skill pack from the **AI Creator Masterclass** by AI Wala Kapil ([Instagram
 
 **[⬇️ Download ZIP](https://github.com/aiwalakapil/awk-studio/releases/latest/download/awk-studio.zip)** (no Git needed) · or `git clone` below.
 
-⭐ **Free hai. Kaam aaye to repo ko star kar do**, isse aur creators tak pahunchega.
+⭐ **It's free. If it helps you, please star the repo** so it reaches more creators.
 
 ## Skills (Tier 1)
 | Skill | What it does |

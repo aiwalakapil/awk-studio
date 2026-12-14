@@ -1,6 +1,6 @@
 ---
 name: awk-auto-zoom
-description: Automatic punch-in zooms for talking videos - a steady 12% zoom on every other segment between cuts (hides jump cuts) plus a quick punch on chosen words. Use for "auto zoom", "zoom in on cuts", "punch in", "jump cut hide karo", "important word pe zoom".
+description: Automatic punch-in zooms for talking videos - a steady 12% zoom on every other segment between cuts (hides jump cuts) plus a quick punch on chosen words. Use for "auto zoom", "zoom in on cuts", "punch in", "hide jump cuts", "zoom on important words". Requests in Hindi or Hinglish work too.
 ---
 
 # Auto-zoom (AI Wala Kapil Studio)

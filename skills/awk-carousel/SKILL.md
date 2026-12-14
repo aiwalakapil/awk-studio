@@ -1,6 +1,6 @@
 ---
 name: awk-carousel
-description: Make an Instagram carousel (1080x1350 slides as PNG) and an animated video version from one JSON - hook, numbered points, lists, reel-vs-carousel compare, quote and save/share CTA slides in the AI Wala Kapil look. Use for "carousel banao", "Instagram carousel", "slides for a post", "7 slide post", "swipe post".
+description: Make an Instagram carousel (1080x1350 slides as PNG) and an animated video version from one JSON - hook, numbered points, lists, reel-vs-carousel compare, quote and save/share CTA slides in the AI Wala Kapil look. Use for "make a carousel", "Instagram carousel", "slides for a post", "7 slide post", "swipe post". Requests in Hindi or Hinglish work too.
 ---
 
 # Carousel maker (AI Wala Kapil Studio)
@@ -20,9 +20,9 @@ Slide types: `hook` (chip, title, sub, image) · `point` (n, icon, title, body, 
 2. **Pain**: the problem in their words.
 3–5. **One point per slide**: big text, few words, a number.
 6. **Proof / compare / quote**.
-7. **CTA**: save + share line ("kisi creator dost ko bhejo jo…").
+7. **CTA**: save + share line ("send this to a creator friend who…"; in Hinglish: "kisi creator dost ko bhejo jo…").
 
 ## Workflow for Claude
-- Write the JSON from the topic (Hinglish, short lines), render, then **look at every PNG** and fix overflow (shorten text rather than shrink fonts).
+- Write the JSON from the topic in the creator's language (Hinglish for a Hindi audience, short lines), render, then **look at every PNG** and fix overflow (shorten text rather than shrink fonts).
 - Colours, name and handle come from `studio/src/brand.json`.
 - Phone users: the same structure works in Canva (1080×1350); give them the slide texts.

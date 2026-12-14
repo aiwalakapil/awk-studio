@@ -1,6 +1,6 @@
 ---
 name: awk-cartoon-episode
-description: Produce a complete kids' cartoon episode (Hindi, Remotion, 1920x1080) from your cartoon template - characters with lip-sync and blinking, story scenes, title card, mascot, music and SFX, subtitles, thumbnail and YouTube upload details - with estimated voice timings first and real ElevenLabs voices dropped in later. Use for "cartoon episode", "Dadi Himansh episode", "festival cartoon", "kids story video", "bachchon ki kahani".
+description: Produce a complete kids' cartoon episode (Hindi, Remotion, 1920x1080) from your cartoon template - characters with lip-sync and blinking, story scenes, title card, mascot, music and SFX, subtitles, thumbnail and YouTube upload details - with estimated voice timings first and real ElevenLabs voices dropped in later. Use for "cartoon episode", "Dadi Himansh episode", "festival cartoon", "kids story video", "a story for kids". Requests in Hindi or Hinglish work too.
 ---
 
 # Cartoon episode (AI Wala Kapil Studio)
@@ -21,6 +21,6 @@ This clones the cartoon template registered in `~/.awk/templates.json` (APFS clo
 7. **Voices later**: record lines in ElevenLabs (Dadi = Dulari Didi, Himansh = Amit), save `voice/raw/L01.mp3…`, `python3 voice/build_voice.py`, re-render — no scene changes.
 
 ## Non-negotiable rules
-- Respect: never depict any Islamic prophet or the Sikh Gurus as a figure, face or silhouette; deities only in dignified traditional form; stay factual ("कई जगह" where traditions vary); no scary or violent imagery.
+- Respect: never depict any Islamic prophet or the Sikh Gurus as a figure, face or silhouette; deities only in dignified traditional form; stay factual (say "कई जगह" / "in many places" where traditions vary); no scary or violent imagery.
 - Only touch your own episode folder; never edit the template or other episodes.
 - Emoji only in HTML text, never inside SVG `<text>`.

@@ -1,6 +1,6 @@
 ---
 name: awk-finance-edit
-description: Edit a raw finance/money talking-head video into a finance-channel style reel - tight cuts, punch-in zooms on numbers, ₹ counters, before/after bar charts, stock ticker, glass "calculator" cards, bank notification, checklist of steps, captions, SFX and -14 LUFS. Use for "finance reel edit", "Himansh ki video edit", "money video", "SIP video edit", "client finance edit", "raw to final finance".
+description: Edit a raw finance/money talking-head video into a finance-channel style reel - tight cuts, punch-in zooms on numbers, ₹ counters, before/after bar charts, stock ticker, glass "calculator" cards, bank notification, checklist of steps, captions, SFX and -14 LUFS. Use for "finance reel edit", "edit Himansh's video", "money video", "SIP video edit", "client finance edit", "raw to final finance". Requests in Hindi or Hinglish work too.
 ---
 
 # Finance edit (AI Wala Kapil Studio)
@@ -24,7 +24,7 @@ python3 $K/awk-multi-export/scripts/export.py FINAL.mp4 --name Ep1
 | When the speaker says… | Effect |
 |---|---|
 | a hook about money habits | `title-behind` ("FINANCE|REELS?") + `ticker` along the bottom |
-| a calculator / SIP / returns | `glass-widgets` (🧮 SIP ₹5,000/mo · ⏳ 20 saal · 💰 ₹50 lakh) |
+| a calculator / SIP / returns | `glass-widgets` (🧮 SIP ₹5,000/mo · ⏳ 20 years · 💰 ₹50 lakh) |
 | a bank balance / alert | `iphone-ui` notification (app: Bank) or toggle ("Auto-transfer ₹1,000") |
 | a comparison (A vs B, before/after) | `chart` with two bars |
 | a final amount | `money-counter` (from 0 to the amount, ₹, Indian commas) |
